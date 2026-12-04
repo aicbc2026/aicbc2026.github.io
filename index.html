@@ -394,6 +394,29 @@
   .news li .pip{flex-shrink:0;width:9px;height:9px;border-radius:50%;background:var(--nucleus);margin-top:8px}
   .news li span.t{font-size:.96rem;color:var(--nucleus-text);font-weight:600}
 
+  /* a short note at the head of the side column */
+  .sidenote{
+    background:var(--nucleus-soft);border:1px solid rgba(176,67,0,.22);
+    border-left:3px solid var(--nucleus);border-radius:10px;
+    padding:14px 16px;margin-bottom:38px;
+  }
+  .sn-lab{
+    font-family:'Spline Sans Mono',monospace;font-size:.64rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--nucleus-text);margin-bottom:5px;
+  }
+  .sidenote p{font-size:.92rem;color:#33424a;line-height:1.55;margin:0}
+
+  /* day shortcuts into the programme tab */
+  .daylinks{display:grid;gap:9px}
+  a.daylink{
+    display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
+    border:1px solid var(--line);border-left:3px solid var(--cell);border-radius:10px;
+    background:var(--soft);padding:11px 14px;text-decoration:none;color:inherit;transition:.2s;
+  }
+  a.daylink:hover{background:#fff;box-shadow:0 8px 20px -14px rgba(0,0,0,.3);text-decoration:none}
+  a.daylink b{font-family:'Fraunces',serif;font-size:1rem;white-space:nowrap}
+  a.daylink span{font-size:.84rem;color:#4d5b63;line-height:1.4}
+
   .dates{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
   .dates .open{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;color:var(--venue);margin-bottom:12px}
   .dates .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.96rem}
@@ -811,7 +834,8 @@
   @media(max-width:620px){.stalks{grid-template-columns:1fr}}
 
   /* --- overview teaser: what happens before the conference proper --- */
-  .prehl{margin:22px 0 4px}
+  .prehl-band{background:var(--soft);border-bottom:1px solid var(--line);padding:15px 34px}
+  .prehl{margin:0}
   .prehl-lab{
     font-family:'Spline Sans Mono',monospace;font-size:.66rem;letter-spacing:.16em;
     text-transform:uppercase;color:var(--muted);margin-bottom:9px;
@@ -832,6 +856,7 @@
     font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--nucleus-text);
   }
   @media(max-width:760px){.prehl-row{grid-template-columns:1fr}}
+  @media(max-width:700px){.prehl-band{padding:14px 18px}}
 
   /* --- pre-conference open events: poster beside the detail --- */
   .pce{
@@ -1397,7 +1422,7 @@
 
   /* --- registration: banner, then fees, then the venue/travel grid --- */
   .reg-banner{
-    display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
     background:linear-gradient(150deg,#16242b 0%,#0d3b34 100%);
     color:#fff;border-radius:16px;padding:30px 34px;margin:10px 0 42px;
     position:relative;overflow:hidden;
@@ -1415,8 +1440,10 @@
   .reg-banner h3{font-size:1.55rem;line-height:1.1;margin-bottom:10px;color:#fff}
   .reg-banner p{
     font-size:.96rem;line-height:1.55;color:rgba(255,255,255,.82);
-    max-width:60ch;margin-bottom:20px;
+    max-width:68ch;margin-bottom:0;
   }
+  .reg-banner p strong{color:#ffb074}
+  .reg-banner p a{color:#ffd2ad;text-decoration:underline}
   .rb-qr{display:flex;flex-direction:column;align-items:center;gap:9px}
   .rb-qr img{
     display:block;width:136px;height:136px;
@@ -1432,13 +1459,6 @@
   /* fee structure in the sidebar: one narrow column, so the note stacks under
      the table and the type steps down a little to keep five categories legible
      at ~470px without the table needing to scroll */
-  .col-side #fees .fee{font-size:.9rem;margin-top:2px}
-  .col-side #fees .fee th,
-  .col-side #fees .fee td{padding:9px 8px 9px 0}
-  .col-side #fees .fee th:last-child,
-  .col-side #fees .fee td:last-child{padding-right:0}
-  .col-side #fees .fee td.acc{font-size:.8rem}
-  .col-side #fees .fee-note{margin-top:16px;font-size:.86rem}
   .fee-aside{
     font-size:.84rem;color:var(--muted);line-height:1.6;
     margin-top:14px;padding-left:14px;border-left:2px solid var(--line-strong);
@@ -1448,8 +1468,6 @@
     padding-left:14px;border-left:3px solid var(--nucleus-text);
   }
   @media(max-width:520px){
-    .col-side #fees .fee{font-size:.84rem}
-    .col-side #fees .fee td.acc{font-size:.75rem}
   }
 
 
@@ -1893,8 +1911,8 @@
     transition:.2s;
   }
   .sp-card:hover{border-color:var(--cell);text-decoration:none}
-  .sp-row img{display:block;height:54px;width:auto}
-  .sp-row img.sp-wide{height:36px}
+  .sp-row img{display:block;height:72px;width:auto}
+  .sp-row img.sp-wide{height:48px}
   .sp-note{font-size:.92rem;color:#3a4a52;margin-top:16px;line-height:1.6}
   .sp-note strong{color:var(--ink)}
   /* The prize sponsor is a sponsor, so it takes the paper tone and the orange
@@ -1905,8 +1923,8 @@
     .supporters{padding:16px}
     .sp-row{gap:12px}
     .sp-card{padding:11px 14px}
-    .sp-row img{height:42px}
-    .sp-row img.sp-wide{height:28px}
+    .sp-row img{height:54px}
+    .sp-row img.sp-wide{height:36px}
   }
 
   /* the same two marks, smaller, on every view */
@@ -1921,8 +1939,8 @@
   }
   .foot-sup a{background:#fff;border-radius:6px;padding:9px 13px;display:flex;align-items:center}
   .foot-sup a:hover{text-decoration:none}
-  .foot-sup img{display:block;height:32px;width:auto}
-  .foot-sup img.sp-wide{height:22px}
+  .foot-sup img{display:block;height:40px;width:auto}
+  .foot-sup img.sp-wide{height:28px}
   @media(max-width:560px){
     .foot-sup img{height:23px}
     .foot-sup img.sp-wide{height:17px}
@@ -1947,8 +1965,8 @@
     padding:10px 14px;display:flex;align-items:center;flex:none;transition:.2s;
   }
   .gb-item > a:hover{border-color:var(--cell);text-decoration:none}
-  .gb-item img{display:block;height:40px;width:auto}
-  .gb-item img.sp-wide{height:27px}
+  .gb-item img{display:block;height:54px;width:auto}
+  .gb-item img.sp-wide{height:36px}
   .gb-lab{
     font-family:'Spline Sans Mono',monospace;font-size:.66rem;letter-spacing:.17em;
     text-transform:uppercase;color:var(--cell-text);margin-bottom:4px;
@@ -1967,8 +1985,8 @@
   @media(max-width:560px){
     .gb-item{gap:12px}
     .gb-item > a{padding:8px 11px}
-    .gb-item img{height:32px}
-    .gb-item img.sp-wide{height:22px}
+    .gb-item img{height:42px}
+    .gb-item img.sp-wide{height:28px}
     .gb-text p{font-size:.87rem}
   }
 
@@ -2013,47 +2031,6 @@
       <canvas id="hero"></canvas>
     </div>
   </header>
-  <!-- ===== COUNTDOWN STRIP ===== -->
-  <div class="countdown" id="countdown">
-    <div class="cd-label">
-      Conference begins
-      <b>Wednesday, 9 December 2026 &middot; IISER Pune</b>
-    </div>
-    <!-- The digits used to carry aria-live="polite", which made screen readers
-         announce the seconds once per second, forever. They are decorative;
-         the sentence above already states the date. -->
-    <p class="sr-only">The conference begins on Wednesday, 9 December 2026 at IISER Pune.</p>
-    <div class="cd-units" aria-hidden="true">
-      <div class="cd-unit"><div class="n" id="cd-d">&mdash;</div><div class="l">Days</div></div>
-      <div class="cd-unit"><div class="n" id="cd-h">&mdash;</div><div class="l">Hours</div></div>
-      <div class="cd-unit"><div class="n" id="cd-m">&mdash;</div><div class="l">Minutes</div></div>
-      <div class="cd-unit"><div class="n" id="cd-s">&mdash;</div><div class="l">Seconds</div></div>
-    </div>
-  </div>
-
-  <div class="notice" role="note">
-    <span class="nt-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg></span>
-    <div class="nt-body">
-      <span class="nt-tag">Registration</span>
-      <p><strong>Registration is closed.</strong> The desk at IISER Pune opens at 16:00 on 9 December for delegates who have already registered. The two <a href="#events">pre-conference evening talks</a> on 9 December are open to all.</p>
-    </div>
-  </div>
-
-  <!-- ===== ANNOUNCEMENT =====
-       The notice above went up on 4 December 2026, when registration closed. The "Short talks" notice was retired on 3 Nov 2026,
-       once the selection e-mails had gone out, as the "Deadline extended"
-       notice was before it. To put a notice back, paste a .notice block here -
-       the styling is still in place and nothing else depends on it:
-
-       <div class="notice" role="note">
-         <span class="nt-ico" aria-hidden="true">...</span>
-         <div class="nt-body">
-           <span class="nt-tag">Label</span>
-           <p>Sentence.</p>
-         </div>
-       </div>
-  -->
-
   <!-- ===== GRANT AND PRIZE SPONSOR =====
        Under the deadline notice, so the actionable date keeps the higher
        position, but above the nav so neither credit needs scrolling to find.
@@ -2087,6 +2064,68 @@
 
   </div>
 
+  <!-- ===== COUNTDOWN STRIP ===== -->
+  <div class="countdown" id="countdown">
+    <div class="cd-label">
+      Conference begins
+      <b>Wednesday, 9 December 2026 &middot; IISER Pune</b>
+    </div>
+    <!-- The digits used to carry aria-live="polite", which made screen readers
+         announce the seconds once per second, forever. They are decorative;
+         the sentence above already states the date. -->
+    <p class="sr-only">The conference begins on Wednesday, 9 December 2026 at IISER Pune.</p>
+    <div class="cd-units" aria-hidden="true">
+      <div class="cd-unit"><div class="n" id="cd-d">&mdash;</div><div class="l">Days</div></div>
+      <div class="cd-unit"><div class="n" id="cd-h">&mdash;</div><div class="l">Hours</div></div>
+      <div class="cd-unit"><div class="n" id="cd-m">&mdash;</div><div class="l">Minutes</div></div>
+      <div class="cd-unit"><div class="n" id="cd-s">&mdash;</div><div class="l">Seconds</div></div>
+    </div>
+  </div>
+
+
+  <!-- ===== BEFORE THE CONFERENCE =====
+       The three things that happen before the meeting proper, directly under
+       the countdown so they are the first thing a visitor sees. Each card is a
+       plain hash link, so it opens its own tab. -->
+  <div class="prehl-band">
+    <div class="prehl">
+      <div class="prehl-lab">Before the conference &middot; 7&ndash;9 December</div>
+      <div class="prehl-row">
+        <a class="prehl-item" href="#events">
+          <b>Beyond Academia</b>
+          <span>Careers outside the lab bench &middot; 9 Dec, 16:30 &middot; <strong>open to all</strong></span>
+          <span class="go">Open Events &rarr;</span>
+        </a>
+        <a class="prehl-item" href="#events">
+          <b>Science Education &amp; Research in India</b>
+          <span>Prof. L. S. Shashidhara &middot; 9 Dec, 18:00 &middot; <strong>open to all</strong></span>
+          <span class="go">Open Events &rarr;</span>
+        </a>
+        <a class="prehl-item" href="#workshop">
+          <b>Superresolution Microscopy</b>
+          <span>Hands-on STED and Lattice SIM &middot; 7&ndash;9 Dec &middot; selected participants</span>
+          <span class="go">Workshop &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANNOUNCEMENT =====
+       Empty on purpose. The "Registration closed" notice was retired on
+       4 December 2026, as the "Short talks" notice was on 3 Nov 2026 and the "Deadline extended" one before that,
+       once the selection e-mails had gone out, as the "Deadline extended"
+       notice was before it. To put a notice back, paste a .notice block here -
+       the styling is still in place and nothing else depends on it:
+
+       <div class="notice" role="note">
+         <span class="nt-ico" aria-hidden="true">...</span>
+         <div class="nt-body">
+           <span class="nt-tag">Label</span>
+           <p>Sentence.</p>
+         </div>
+       </div>
+  -->
+
   <!-- ===== CONTACT STRIP ===== -->
   <div class="mailbar">
     <span class="mb-lead">Questions about the conference?</span>
@@ -2118,27 +2157,6 @@
         <p>The programme is organised around <strong>six themed sessions</strong> &mdash; the Shape of the Cell, Function without Membranes, Lipids and Metabolism, Spotlight on the Nucleus, Organelles and Trafficking, and Host&ndash;Pathogen Interactions &mdash; together with named endowment lectures, special seminars, and short talks by students and post-docs. It opens with pre-conference workshops at both host institutes on 9 December and closes at BRIC-NCCS Pune on 12 December.</p>
         <div class="pills">
           <span>The Shape of the Cell</span><span>Function without Membranes</span><span>Lipids and Metabolism</span><span>Spotlight on the Nucleus</span><span>Organelles and Trafficking</span><span>Host&ndash;Pathogen Interactions</span><span>Poster Sessions</span><span>Pre-conference Workshops</span>
-        </div>
-
-        <div class="prehl">
-          <div class="prehl-lab">Before the conference &middot; 7&ndash;9 December</div>
-          <div class="prehl-row">
-            <a class="prehl-item" href="#events">
-              <b>Beyond Academia</b>
-              <span>Careers outside the lab bench &middot; 9 Dec, 16:30 &middot; <strong>open to all</strong></span>
-              <span class="go">Open Events &rarr;</span>
-            </a>
-            <a class="prehl-item" href="#events">
-              <b>Science Education &amp; Research in India</b>
-              <span>Prof. L. S. Shashidhara &middot; 9 Dec, 18:00 &middot; <strong>open to all</strong></span>
-              <span class="go">Open Events &rarr;</span>
-            </a>
-            <a class="prehl-item" href="#workshop">
-              <b>Superresolution Microscopy</b>
-              <span>Hands-on STED and Lattice SIM &middot; 7&ndash;9 Dec &middot; selected participants</span>
-              <span class="go">Workshop &rarr;</span>
-            </a>
-          </div>
         </div>
       </section>
 
@@ -2185,49 +2203,45 @@
            price is the first thing most delegates come for, and in the Registration
            section further down it was thousands of pixels below the fold. The table
            is the single source of these numbers - it is not repeated lower down. -->
-      <section class="block" id="fees">
-        <h2 class="htag orange">Fee Structure</h2>
-        <div class="side-rule"></div>
-        <table class="fee">
-          <thead><tr><th>Category</th><th>Accommodation</th><th>Fee<br><span class="fee-win">Rates as charged &middot; registration closed</span></th></tr></thead>
-          <tbody>
-            <tr class="fee-grp"><td rowspan="2"><strong>Student</strong></td><td class="acc">Hostel, shared</td><td><b>&#8377;7,080</b></td></tr>
-            <tr class="fee-sub"><td class="acc">None</td><td><b>&#8377;5,310</b></td></tr>
-            <tr class="fee-grp"><td rowspan="2"><strong>Post-doctoral</strong></td><td class="acc">Guest House, shared</td><td><b>&#8377;9,440</b></td></tr>
-            <tr class="fee-sub"><td class="acc">None</td><td><b>&#8377;7,552</b></td></tr>
-            <tr class="fee-grp"><td rowspan="2"><strong>Faculty</strong></td><td class="acc">Guest House, single</td><td><b>&#8377;14,160</b></td></tr>
-            <tr class="fee-sub"><td class="acc">None</td><td><b>&#8377;11,328</b></td></tr>
-            <tr class="fee-grp"><td rowspan="2"><strong>Industry</strong></td><td class="acc">Guest House, single</td><td><b>&#8377;16,520</b></td></tr>
-            <tr class="fee-sub"><td class="acc">None</td><td><b>&#8377;13,216</b></td></tr>
-            <tr class="fee-grp"><td rowspan="2"><strong>International</strong></td><td class="acc">Guest House, single</td><td><b>US$250</b></td></tr>
-            <tr class="fee-sub"><td class="acc">None</td><td><b>US$200</b></td></tr>
-          </tbody>
-        </table>
-        <p class="fee-note">Fees cover all scientific sessions, meals and tea. Rows showing a room type include accommodation on the IISER Pune campus for the nights of the meeting; rows showing <strong>None</strong> do not. <strong>GST is already included</strong> in every amount above, so there is nothing further to add at the payment screen.</p>
-        <p class="fee-aside">ISCB membership is encouraged for non-members, and is <strong>required</strong> for endowment awards and student travel grants &mdash; join via <a href="https://iscb.co.in" target="_blank" rel="noopener noreferrer">iscb.co.in</a>.</p>
-      </section>
+      <div class="sidenote">
+        <div class="sn-lab">Registration</div>
+        <p><strong>Registration is closed.</strong> It closed on 20 November 2026. Registered delegates collect their badges at the Lecture Hall Complex from 16:00 on 9 December. The <a href="#events">two evening talks</a> that day are open to all.</p>
+      </div>
 
       <section class="block">
         <h2 class="htag green">Venue</h2>
         <div class="side-rule"></div>
         <p class="venue-line"><strong>Days 0&ndash;2 &mdash; IISER Pune</strong><br>Dr. Homi Bhabha Road, Pashan, Pune 411008</p>
         <p class="venue-line"><strong>Day 3 &mdash; NCCS Pune</strong><br>SPPU Campus, Ganeshkhind, Pune 411007</p>
+        <p class="venue-line"><a href="https://maps.google.com/?q=IISER+Pune" target="_blank" rel="noopener noreferrer">IISER Pune on Google Maps &rarr;</a><br><a href="https://maps.google.com/?q=National+Centre+for+Cell+Science+Pune" target="_blank" rel="noopener noreferrer">BRIC-NCCS Pune on Google Maps &rarr;</a></p>
         <p class="venue-line">&#9992; Pune International Airport (PNQ) &mdash; ~17 km &middot; &#128649; Pune Junction &mdash; ~9 km</p>
         <p class="venue-line">Campus accommodation is optional and, if taken, is included in the fee. A shuttle will transfer delegates to BRIC-NCCS on the morning of 12 December.</p>
         <p class="venue-line">Pleasant December climate (~12&ndash;28 &deg;C).</p>
       </section>
 
       <section class="block">
-        <h2 class="htag orange">Important Dates</h2>
+        <h2 class="htag green">At a Glance</h2>
         <div class="side-rule"></div>
         <div class="dates">
-          <div class="open">Registration closed on 20 November</div>
-          <div class="row"><span>Registration</span><b>Closed Nov 20</b></div>
-          <div class="row"><span><a href="#registration">Abstracts &mdash; talk selection</a></span><b>Sep 30, 2026</b></div>
-          <div class="row"><span><a href="#registration">Abstracts &mdash; posters</a></span><b>Nov 20, 2026</b></div>
-          <div class="row"><span><a href="#workshop">Workshop applications close</a></span><b>Oct 31, 2026<span class="prov-key">&deg;</span></b></div>
-          <div class="row"><span><a href="#workshop">Superresolution workshop</a></span><b>Dec 7&ndash;9, 2026</b></div>
-          <div class="row"><span>Conference</span><b>Dec 9&ndash;12, 2026</b></div>
+          <div class="row"><span>Days</span><b>Four &middot; 9&ndash;12 Dec</b></div>
+          <div class="row"><span>Campuses</span><b>IISER &middot; BRIC-NCCS</b></div>
+          <div class="row"><span><a href="#program">Themed sessions</a></span><b>Six</b></div>
+          <div class="row"><span><a href="#speakers">Speakers listed</a></span><b>24</b></div>
+          <div class="row"><span><a href="#program">Award lectures</a></span><b>Three</b></div>
+          <div class="row"><span><a href="#program">Short talks</a></span><b>18</b></div>
+          <div class="row"><span>Poster sessions</span><b>Two &middot; 10 &amp; 11 Dec</b></div>
+          <div class="row"><span><a href="#events">Open evening talks</a></span><b>Two &middot; 9 Dec</b></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="htag orange">Jump to a Day</h2>
+        <div class="side-rule"></div>
+        <div class="daylinks">
+          <a class="daylink" href="#program" data-day="tab-d1"><b>Day 0</b><span>Wed 9 Dec &middot; workshops, open talks</span></a>
+          <a class="daylink" href="#program" data-day="tab-d2"><b>Day 1</b><span>Thu 10 Dec &middot; inaugural, Sessions 1&ndash;2</span></a>
+          <a class="daylink" href="#program" data-day="tab-d3"><b>Day 2</b><span>Fri 11 Dec &middot; Sessions 3&ndash;4</span></a>
+          <a class="daylink" href="#program" data-day="tab-d4"><b>Day 3</b><span>Sat 12 Dec &middot; Sessions 5&ndash;7, valedictory</span></a>
         </div>
       </section>
 
@@ -2331,8 +2345,6 @@
           <p>Registration closed on <strong>20 November 2026</strong> and no further registrations can be accepted. Registered delegates collect their badges at the desk in the Lecture Hall Complex, open from <strong>16:00 on 9 December</strong>; bring your SBI Collect receipt and transaction number. The two <a href="#events">pre-conference evening talks</a> on 9 December are open to all, with no registration needed.</p>
         </div>
       </div>
-
-      <p class="reg-fee-link">Fees are listed in full under <a href="#fees">Fee Structure</a>, near the top of this page.</p>
 
       <div class="reg-grid">
         <!-- ===== LEFT COLUMN: Venue · Travel · Weather ===== -->
@@ -4427,6 +4439,15 @@
 
   window.addEventListener('popstate', function () {
     go(location.hash.slice(1) || canonical[0], true, true);
+  });
+
+  /* "Jump to a Day" in the Overview side column: the href opens the Programme
+     tab through the handler above, and this opens the day the card names. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-day]');
+    if (!a) return;
+    var id = a.getAttribute('data-day');
+    setTimeout(function () { var btn = document.getElementById(id); if (btn) btn.click(); }, 0);
   });
 
   go(location.hash.slice(1) || canonical[0], false, !!location.hash);
