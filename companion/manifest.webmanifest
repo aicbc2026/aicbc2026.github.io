@@ -1,0 +1,15 @@
+{
+  "name": "49th AICBC 2026 — Delegate Companion",
+  "short_name": "49th AICBC",
+  "description": "Programme, travel and on-the-day information for delegates of the 49th All India Cell Biology Conference.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1a1f",
+  "theme_color": "#0b1a1f",
+  "icons": [
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
