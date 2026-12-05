@@ -130,6 +130,7 @@
   .kv dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
   .kv dd{margin:0}
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .fine{font-size:.82rem;line-height:1.5;color:var(--muted);margin:10px 0 2px}
   .btn{
     display:inline-block;border:1px solid var(--line-2);border-radius:30px;
     padding:10px 16px;font-size:.86rem;text-decoration:none;color:var(--paper);background:transparent;
@@ -282,9 +283,11 @@
     <h2 class="sec">My schedule</h2>
     <div class="sub">Starred talks &middot; kept on this phone only</div>
     <div class="btns" id="icsBox">
-      <button class="btn primary" id="icsStarred">Add starred to calendar</button>
+      <button class="btn primary" id="icsStarred">Remind me &middot; add to calendar</button>
       <button class="btn" id="icsAll">Add the whole meeting</button>
     </div>
+    <p class="fine" id="icsHint">Saves a calendar file. Open it and tap <b>Add All</b> &mdash; each starred talk then
+    alerts you <b>10 minutes before</b> it starts, even with no signal. Starring on its own does not remind you.</p>
     <div id="starredList"></div>
   </section>
 
@@ -1698,6 +1701,11 @@ function makeIcs(entries, name){
     out.push('SUMMARY:' + esc(t.item.title));
     if(t.item.desc) out.push('DESCRIPTION:' + esc(t.item.desc));
     out.push('LOCATION:' + esc(t.day.venue));
+    out.push('BEGIN:VALARM');
+    out.push('ACTION:DISPLAY');
+    out.push('DESCRIPTION:' + esc(t.item.title));
+    out.push('TRIGGER:-PT10M');
+    out.push('END:VALARM');
     out.push('END:VEVENT');
   });
   out.push('END:VCALENDAR');
