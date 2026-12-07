@@ -134,6 +134,16 @@
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .fine{font-size:.82rem;line-height:1.5;color:var(--muted);margin:10px 0 2px}
 
+  /* add-to-home banner */
+  .installbar{border:1px solid rgba(255,209,102,.42);background:rgba(255,209,102,.09);
+    border-radius:14px;padding:14px 15px 15px;margin:12px 0 4px;position:relative}
+  .installbar h4{font-size:.95rem;font-weight:600;margin-bottom:6px;padding-right:26px}
+  .installbar p{font-size:.88rem;line-height:1.55;color:#d7e4e1}
+  .installbar b{color:var(--gold)}
+  .installbar .x{position:absolute;top:8px;right:9px;border:0;background:transparent;
+    color:var(--muted);font-size:1.25rem;line-height:1;padding:4px 7px;cursor:pointer}
+  .installbar .btn{margin-top:11px}
+
   /* delegate pass */
   .pcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.035)}
   .pcard .band{background:linear-gradient(90deg,#ffb074,#ffd166);color:#0b1a1f;
@@ -283,6 +293,7 @@
 
 <main class="wrap">
   <div id="noticeBox"></div>
+  <div id="installBar" hidden></div>
   <div id="nowBox"></div>
   <div class="searchbar">
     <input id="q" type="search" inputmode="search" autocomplete="off"
@@ -492,7 +503,10 @@
 
     <div class="card">
       <h3>Keep this on your phone</h3>
-      <p id="installHint">Use your browser's menu and choose <b>Add to Home Screen</b>. It then opens like an app and works with no signal.</p>
+      <p id="installHint">It then opens like an app, full screen, and works with no signal.</p>
+      <p class="fine"><b>iPhone:</b> in Safari, tap <b>&hellip;</b> beside the address bar &rarr; <b>Share</b> &rarr;
+        <b>Add to Home Screen</b>. On older iPhones the Share icon is in the bottom bar instead.<br>
+        <b>Android:</b> Chrome <b>&#8942;</b> menu &rarr; <b>Add to Home screen</b>.</p>
       <div class="btns"><button class="btn" id="installBtn" hidden>Add to home screen</button></div>
     </div>
   </section>
@@ -1420,7 +1434,7 @@ function show(view){
     document.getElementById('view-' + v).hidden = (v !== view);
   });
   dayStrip.hidden = (view !== 'programme') || !!(qBox && qBox.value.trim());
-  ['noticeBox','nowBox','speakerIndex'].forEach(function(id){
+  ['noticeBox','installBar','nowBox','speakerIndex'].forEach(function(id){
     document.getElementById(id).hidden = (view !== 'programme');
   });
   document.querySelector('.searchbar').hidden = (view !== 'programme');
@@ -1504,7 +1518,58 @@ window.addEventListener('beforeinstallprompt', function(e){
   var btn = document.getElementById('installBtn');
   btn.hidden = false;
   btn.addEventListener('click', function(){ deferred.prompt(); deferred = null; btn.hidden = true; });
+  var bb = document.getElementById('installGo');
+  if(bb){ bb.hidden = false;
+    bb.addEventListener('click', function(){ deferred.prompt(); deferred = null; bb.hidden = true; }); }
 });
+
+/* --- add to home screen ----------------------------------------------------
+   Most delegates will not find this by themselves, and the route differs by
+   phone: iOS hides it behind the share sheet (and, since iOS 26's compact
+   Safari, behind the ... button first), while Android can be offered a real
+   button. So the page works out which phone it is on and says only the steps
+   that apply. It hides itself once the app is installed, or once dismissed.  */
+(function(){
+  var KEY = 'aicbc26-install-dismissed';
+  var standalone = (window.navigator.standalone === true) ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if(standalone) return;
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+
+  var ua = navigator.userAgent || '';
+  var iOS = /iPad|iPhone|iPod/.test(ua) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+
+  var head, body, extra = '';
+  if(iOS){
+    head = 'Keep this on your phone';
+    body = 'In <b>Safari</b>: tap the <b>&hellip;</b> button beside the address bar, then ' +
+           '<b>Share</b>, then scroll down to <b>Add to Home Screen</b>.';
+    extra = 'On older iPhones the Share icon is in the bottom bar, so there is no &hellip; step. ' +
+            'If you opened this from WhatsApp or email, choose Open in Safari first.';
+  } else if(android){
+    head = 'Keep this on your phone';
+    body = 'Tap the button below, or open Chrome&rsquo;s <b>&#8942;</b> menu and choose ' +
+           '<b>Add to Home screen</b>.';
+  } else {
+    head = 'Keep this to hand';
+    body = 'Use your browser&rsquo;s menu and choose <b>Add to Home Screen</b> or ' +
+           '<b>Install</b>. It then opens like an app and works with no signal.';
+  }
+
+  var bar = document.getElementById('installBar');
+  bar.className = 'installbar';
+  bar.innerHTML = '<button class="x" type="button" aria-label="Dismiss">&times;</button>' +
+    '<h4>' + head + '</h4><p>' + body + '</p>' +
+    (extra ? '<p class="fine">' + extra + '</p>' : '') +
+    '<button class="btn" type="button" id="installGo" hidden>Add to home screen</button>';
+  bar.hidden = false;
+  bar.querySelector('.x').addEventListener('click', function(){
+    bar.hidden = true;
+    try{ localStorage.setItem(KEY, '1'); }catch(e){}
+  });
+})();
 
 /* --- offline ---------------------------------------------------------------
    Network-first for the page itself, so a republished programme reaches a
