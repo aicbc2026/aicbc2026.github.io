@@ -143,21 +143,6 @@
   .installbar .x{position:absolute;top:8px;right:9px;border:0;background:transparent;
     color:var(--muted);font-size:1.25rem;line-height:1;padding:4px 7px;cursor:pointer}
   .installbar .btn{margin-top:11px}
-
-  /* delegate pass */
-  .pcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.035)}
-  .pcard .band{background:linear-gradient(90deg,#ffb074,#ffd166);color:#0b1a1f;
-    padding:11px 16px;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;
-    text-transform:uppercase;font-weight:700;display:flex;justify-content:space-between;gap:10px}
-  .pcard .body{padding:20px 18px 22px}
-  .pcard .pname{font-family:var(--display);font-size:1.78rem;line-height:1.16;letter-spacing:-.01em}
-  .pcard .porg{font-size:1rem;line-height:1.45;color:#c7d9d5;margin-top:7px}
-  .pcard .pid{font-family:var(--mono);font-size:1.5rem;letter-spacing:.14em;color:var(--teal);
-    margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
-  .pcard .pfoot{font-family:var(--mono);font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;
-    color:var(--muted);margin-top:9px}
-  .pempty{border:1px dashed var(--line);border-radius:16px;padding:22px 18px;color:#c7d9d5;
-    font-size:.95rem;line-height:1.6}
   .btn{
     display:inline-block;border:1px solid var(--line-2);border-radius:30px;
     padding:10px 16px;font-size:.86rem;text-decoration:none;color:var(--paper);background:transparent;
@@ -168,16 +153,16 @@
 
   /* bottom navigation */
   nav.tabs{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+    position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
     background:rgba(9,22,26,.97);border-top:1px solid var(--line);
     padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(8px);
   }
   nav.tabs button{
-    border:0;background:transparent;color:var(--muted);font:inherit;font-size:.60rem;
-    padding:11px 2px 12px;cursor:pointer;display:grid;gap:3px;justify-items:center;
-    font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;
+    border:0;background:transparent;color:var(--muted);font:inherit;font-size:.68rem;
+    padding:11px 4px 12px;cursor:pointer;display:grid;gap:3px;justify-items:center;
+    font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;
   }
-  nav.tabs button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+  nav.tabs button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
   nav.tabs button[aria-selected="true"]{color:var(--gold)}
   [hidden]{display:none !important}
   .empty{color:var(--muted);font-size:.9rem;padding:22px 0}
@@ -317,13 +302,6 @@
     <p class="fine" id="icsHint">Saves a calendar file. Open it and tap <b>Add All</b> &mdash; each starred talk then
     alerts you <b>10 minutes before</b> it starts, even with no signal. Starring on its own does not remind you.</p>
     <div id="starredList"></div>
-  </section>
-
-  <section id="view-pass" hidden>
-    <h2 class="sec">Delegate pass</h2>
-    <div class="sub">Show at the gate and the registration desk</div>
-    <div id="passBox"></div>
-    <p class="fine" id="passFine"></p>
   </section>
 
   <section id="view-travel" hidden>
@@ -516,9 +494,7 @@
   <button role="tab" data-view="programme" aria-selected="true">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Programme</button>
   <button role="tab" data-view="starred" aria-selected="false">
-    <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>Schedule</button>
-  <button role="tab" data-view="pass" aria-selected="false">
-    <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><circle cx="8.4" cy="11.4" r="2.1"/><path d="M5.2 16.4c.5-1.6 1.8-2.4 3.2-2.4s2.7.8 3.2 2.4M14.6 10h4.6M14.6 13.4h4.6"/></svg>Pass</button>
+    <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>My schedule</button>
   <button role="tab" data-view="travel" aria-selected="false">
     <svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Map</button>
   <button role="tab" data-view="info" aria-selected="false">
@@ -787,10 +763,10 @@ var PROGRAMME = [
    },
    {
     "type": "slot",
-    "kind": "break",
-    "time": "19:30 – 21:00",
-    "title": "Dinner",
-    "desc": "Dining Hall Complex."
+    "kind": "key",
+    "time": "19:30 – 22:00",
+    "title": "Gala Dinner · ‘The 10th Floor’, Baner",
+    "desc": "Buses leave the Lecture Hall Complex from 19:00, after the General Body Meeting. Return buses from 21:30; the last bus back to campus is at 23:00."
    }
   ]
  },
@@ -940,10 +916,10 @@ var PROGRAMME = [
    },
    {
     "type": "slot",
-    "kind": "break",
-    "time": "19:30 – 21:00",
-    "title": "Dinner",
-    "desc": "Dining Hall Complex."
+    "kind": "talk",
+    "time": "19:00 onwards",
+    "title": "Free Evening",
+    "desc": "We encourage participants to spend the evening at ‘Baner High Street’, a 10-minute metro ride away. Dinner can be requested from dining services — sign-up sheet at reception."
    }
   ]
  },
@@ -1380,57 +1356,9 @@ function renderStarred(){
 
 /* --- views ---------------------------------------------------------------- */
 var current = 'programme';
-/* --- delegate pass ---------------------------------------------------------
-   A pass is personal, so it cannot ship inside this file, which is the same
-   for everyone. It arrives in the delegate's own emailed link, is kept on
-   their phone from then on, and shows with no signal. Nothing here verifies
-   anybody: the registration list held at the gate is the authority, and this
-   card only saves the person and the guard reading a name off a screen.      */
-var PASS_KEY = 'aicbc26-pass';
-function b64urlDecode(t){
-  t = t.replace(/-/g, '+').replace(/_/g, '/');
-  while(t.length % 4) t += '=';
-  var bin = atob(t), pct = '';
-  for(var i = 0; i < bin.length; i++){
-    pct += '%' + ('0' + bin.charCodeAt(i).toString(16)).slice(-2);
-  }
-  return decodeURIComponent(pct);
-}
-function loadPass(){
-  var m = /[?&]d=([^&#]+)/.exec(location.search);
-  if(m){
-    try{
-      var f = b64urlDecode(m[1]).split('|');
-      if(f[1]){
-        localStorage.setItem(PASS_KEY, JSON.stringify({ id:f[0]||'', name:f[1], org:f[2]||'' }));
-        history.replaceState(null, '', location.pathname);
-      }
-    }catch(e){}
-  }
-  try{ return JSON.parse(localStorage.getItem(PASS_KEY) || 'null'); }catch(e){ return null; }
-}
-function esc2(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function renderPass(){
-  var p = loadPass(), box = document.getElementById('passBox'),
-      fine = document.getElementById('passFine');
-  if(!p || !p.name){
-    box.innerHTML = '<div class="pempty">Your pass arrives by email before the conference. ' +
-      'Open the link in that email once, on this phone, and it is saved here for the four days.</div>';
-    fine.textContent = 'No signal needed once it is saved. Lost the email? The desk can check you against the register.';
-    return;
-  }
-  box.innerHTML =
-    '<div class="pcard"><div class="band"><span>49th AICBC</span><span>Delegate</span></div>' +
-    '<div class="body"><div class="pname">' + esc2(p.name) + '</div>' +
-    (p.org ? '<div class="porg">' + esc2(p.org) + '</div>' : '') +
-    (p.id ? '<div class="pid">' + esc2(p.id) + '</div>' : '') +
-    '<div class="pfoot">9&ndash;12 December 2026 &middot; IISER Pune</div></div></div>';
-  fine.textContent = 'Kept on this phone only. Show it at the gate with a photo ID.';
-}
-
 function show(view){
   current = view;
-  ['programme','starred','pass','travel','info'].forEach(function(v){
+  ['programme','starred','travel','info'].forEach(function(v){
     document.getElementById('view-' + v).hidden = (v !== view);
   });
   dayStrip.hidden = (view !== 'programme') || !!(qBox && qBox.value.trim());
@@ -1444,7 +1372,6 @@ function show(view){
     b.setAttribute('aria-selected', b.dataset.view === view ? 'true' : 'false');
   });
   if(view === 'starred') renderStarred();
-  if(view === 'pass') renderPass();
   window.scrollTo({ top: 0 });
 }
 [].forEach.call(document.querySelectorAll('nav.tabs button'), function(b){
@@ -1863,7 +1790,6 @@ document.getElementById('icsAll').addEventListener('click', function(){
 });
 
 renderNotices();
-if(/[?&]d=/.test(location.search)){ renderPass(); show('pass'); }
 renderNow();
 renderMap();
 setInterval(function(){ renderNow(); renderMap(); }, 60000);
