@@ -798,6 +798,81 @@
   .slot .dsc{font-size:.92rem;color:#4d5b63;line-height:1.5}
   .tlk{font-size:.95rem;color:#1f2d35;line-height:1.46;margin:2px 0 3px}
   .slot.alt{border-left-color:var(--cell)}
+
+  /* a one-off event that should catch the eye */
+  .slot.spot{
+    border-left-color:var(--nucleus);border-color:#f0d7ba;
+    background:linear-gradient(135deg,#fff8f0 0%,#fdf1e4 58%,#fbe8d5 100%);
+    position:relative;overflow:hidden;
+  }
+  .slot.spot::after{
+    content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(211,84,0,.13),transparent 68%);pointer-events:none;
+  }
+  .slot.spot > *{position:relative;z-index:1}
+  .spot-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:'Spline Sans Mono',monospace;font-size:.62rem;letter-spacing:.17em;
+    text-transform:uppercase;font-weight:600;color:#8c3b00;
+    background:rgba(211,84,0,.12);border:1px solid rgba(211,84,0,.32);
+    border-radius:999px;padding:4px 11px;margin-bottom:8px;
+  }
+  .spot-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--nucleus)}
+  .slot.spot .ttl{font-size:1.18rem}
+
+  /* the curtain: click it and it parts, revealing the IISF link behind */
+  .stage{
+    position:relative;margin-top:13px;height:120px;border-radius:12px;overflow:hidden;
+    border:1px solid #c9b094;background:#17242c;max-width:520px;
+  }
+  .stage::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:15px;z-index:3;
+    background:linear-gradient(#b7472153,#7e2d12);box-shadow:0 2px 7px rgba(0,0,0,.4);
+  }
+  .stage .stage-in{
+    position:absolute;inset:0;z-index:1;display:grid;align-content:center;justify-items:center;
+    gap:7px;text-align:center;padding:20px 14px 14px;
+    background:radial-gradient(120% 130% at 50% 0%,#31475a,#16222a);
+  }
+  .stage .stage-k{
+    font-family:'Spline Sans Mono',monospace;font-size:.58rem;letter-spacing:.19em;
+    text-transform:uppercase;color:#ffc48a;
+  }
+  .stage .stage-a{
+    font-weight:600;font-size:1rem;color:#fff;text-decoration:none;
+    border-bottom:2px solid #ffb074;padding-bottom:2px;
+  }
+  .stage .stage-a:hover{border-bottom-color:#fff}
+  .stage .curtains{
+    position:absolute;inset:0;z-index:4;border:0;padding:0;background:transparent;cursor:pointer;
+    display:block;width:100%;
+  }
+  .stage .cl,.stage .cr{
+    position:absolute;top:0;bottom:0;width:50.5%;
+    background-image:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 5px,rgba(255,255,255,.07) 5px 12px),
+      linear-gradient(90deg,#73280f,#a83e19 20%,#8a3214 40%,#b4451f 58%,#8a3214 76%,#a33c18 90%,#6e260e);
+    transition:transform .95s cubic-bezier(.22,.61,.36,1);
+  }
+  .stage .cl{left:0;box-shadow:inset -9px 0 14px rgba(0,0,0,.35)}
+  .stage .cr{right:0;box-shadow:inset 9px 0 14px rgba(0,0,0,.35)}
+  .stage .pull{
+    position:absolute;left:50%;bottom:13px;transform:translateX(-50%);
+    font-family:'Spline Sans Mono',monospace;font-size:.58rem;letter-spacing:.17em;
+    text-transform:uppercase;color:#ffe6cd;background:rgba(0,0,0,.34);
+    border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:5px 13px;
+    transition:opacity .35s;
+  }
+  .stage.open .cl{transform:translateX(-101%)}
+  .stage.open .cr{transform:translateX(101%)}
+  .stage.open .curtains{pointer-events:none}
+  .stage.open .pull{opacity:0}
+  .restage{
+    position:absolute;right:9px;top:21px;z-index:6;width:26px;height:26px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.32);background:rgba(0,0,0,.4);color:#f3f8f7;
+    border-radius:999px;font-size:.78rem;line-height:1;
+  }
+  @media (prefers-reduced-motion:reduce){ .stage .cl,.stage .cr{transition:none} }
   .slot.alt .tm{color:var(--cell-text)}
   .slot.key{border-left-color:var(--venue);background:var(--cell-soft)}
   .slot.key .tm{color:var(--venue)}
@@ -3244,7 +3319,7 @@
           </div>
           <div class="slot">
             <div class="tm">19:00 onwards</div>
-            <div><div class="ttl">Free Evening</div><div class="dsc">We encourage participants to spend the evening at &lsquo;Baner High Street&rsquo;, a 10-minute metro ride away. Dinner can be requested from dining services &mdash; sign-up sheet at reception.</div></div>
+            <div><div class="ttl">Free Evening</div><div class="dsc">We encourage participants to spend the evening at &lsquo;Balewadi High Street&rsquo;, a 10-minute metro ride away. Dinner can be requested from dining services &mdash; sign-up sheet at reception.</div></div>
           </div>
         </div>
       </div>
@@ -3349,6 +3424,26 @@
               </details>
             </div>
           </div>
+          <div class="slot spot" data-link="https://iisf-2026.site.eventstrat.in/en/venue">
+            <div class="tm">18:15 &ndash; 18:45</div>
+            <div>
+              <span class="spot-chip">Special event</span>
+              <div class="ttl">IISF 2026 Curtain Raiser</div>
+              <div class="dsc">BRIC-NCCS Pune, straight after the prize distribution. A look ahead to the India International Science Festival 2026.</div>
+              <div class="stage" id="iisfStage">
+                <div class="stage-in" id="iisfReveal">
+                  <span class="stage-k">India International Science Festival</span>
+                  <a class="stage-a" href="https://iisf-2026.site.eventstrat.in/en/venue" target="_blank" rel="noopener">IISF 2026 &mdash; venue &amp; details &rarr;</a>
+                </div>
+                <button class="curtains" type="button" aria-expanded="false" aria-controls="iisfReveal"
+                        aria-label="Raise the curtain on the IISF 2026 link">
+                  <span class="cl"></span><span class="cr"></span>
+                  <span class="pull">Raise the curtain</span>
+                </button>
+                <button class="restage" type="button" hidden aria-label="Lower the curtain">&#8635;</button>
+              </div>
+            </div>
+          </div>
           <div class="slot brk">
             <div class="tm">18:30 &ndash; 20:00</div>
             <div><div class="ttl">Dinner</div><div class="dsc">BRIC-NCCS Pune.</div></div>
@@ -3391,7 +3486,18 @@
 
       <div class="supporters sp-sponsor">
         <div class="sp-lab">Conference sponsors</div>
-        <p class="sp-note">We thank our sponsors: <strong>Labmate (Asia) Private Limited</strong> and <strong>Biotron Healthcare</strong>.</p>
+        <div class="sp-row">
+          <span class="sp-card">
+            <img class="sp-wide" src="img/logo-labmate.webp" width="513" height="185" loading="lazy" decoding="async"
+                 alt="Labmate (Asia) Private Limited">
+          </span>
+          <span class="sp-card">
+            <img class="sp-wide" src="img/logo-himedia.webp" width="677" height="252" loading="lazy" decoding="async"
+                 alt="HiMedia Laboratories Private Limited">
+          </span>
+        </div>
+        <p class="sp-note">We thank our sponsors: <strong>Labmate (Asia) Private Limited</strong>,
+          <strong>HiMedia Laboratories</strong> and <strong>Biotron Healthcare</strong>.</p>
       </div>
 
       <h3 class="sub-htag orange">Commercial sponsorship &amp; exhibition</h3>
@@ -4610,6 +4716,21 @@
   });
 
   go(location.hash.slice(1) || canonical[0], false, !!location.hash);
+})();
+</script>
+<script>
+/* the curtain raiser on Day 3: part the curtains, reveal the IISF link */
+(function(){
+  var st = document.getElementById('iisfStage');
+  if(!st) return;
+  var btn = st.querySelector('.curtains'), back = st.querySelector('.restage');
+  function set(open){
+    st.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    back.hidden = !open;
+  }
+  btn.addEventListener('click', function(){ set(true); });
+  back.addEventListener('click', function(){ set(false); btn.focus(); });
 })();
 </script>
 </body>

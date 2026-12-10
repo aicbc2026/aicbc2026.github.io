@@ -2,7 +2,7 @@
    Network-first for the page so an updated programme reaches anyone with
    signal; cache-first for the icons, which never change. Bump VERSION to
    force every phone to take a fresh copy. */
-var VERSION = 'aicbc26-companion-v16';
+var VERSION = 'aicbc26-companion-v21';
 var SHELL = ['./', './index.html', './manifest.webmanifest', '../icon-512.png', '../apple-touch-icon.png'];
 
 self.addEventListener('install', function(e){
